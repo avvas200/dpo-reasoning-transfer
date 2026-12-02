@@ -18,6 +18,13 @@ env/
 adapters/*/adapter_model.safetensors
 adapters/*/adapter_model.bin
 
+# Paper build outputs (rebuild with the commands in paper/ARXIV_SUBMISSION.md)
+paper/arxiv_source.tar.gz
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.pdf
+
 # OS junk
 .DS_Store
 Thumbs.db

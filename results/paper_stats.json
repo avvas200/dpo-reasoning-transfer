@@ -1,0 +1,140 @@
+{
+  "training": {
+    "ln2": 0.6931471805599453,
+    "per_condition": {
+      "A": {
+        "final_loss": [
+          0.6893405437469482,
+          0.6869805812835693,
+          0.6850085735321045
+        ],
+        "final_margin": [
+          0.0082049909979105,
+          0.013115170411765575,
+          0.016731401905417442
+        ],
+        "late_reward_acc": [
+          0.5708333253860474,
+          0.612500011920929,
+          0.6166666746139526
+        ],
+        "total_steps": 63
+      },
+      "B": {
+        "final_loss": [
+          0.6894190788269043,
+          0.6936164379119873,
+          0.6896855354309082
+        ],
+        "final_margin": [
+          0.007953460328280926,
+          -0.00044024447561241686,
+          0.0073429616168141365
+        ],
+        "late_reward_acc": [
+          0.587499996026357,
+          0.4583333333333333,
+          0.5416666666666666
+        ],
+        "total_steps": 63
+      }
+    }
+  },
+  "kl": {
+    "n_problems": 50,
+    "A": {
+      "per_token_mean": 0.00024111309176914422,
+      "per_problem_mean": 0.00024267892913291795,
+      "per_problem_sem": 1.433156808866617e-05,
+      "frac_negative_tokens": 0.29694323144104806,
+      "min_token_value": -0.005401611328125,
+      "n_tokens": 7099
+    },
+    "B": {
+      "per_token_mean": 0.00024109616409579996,
+      "per_problem_mean": 0.000240640929872843,
+      "per_problem_sem": 1.0949663223810113e-05,
+      "frac_negative_tokens": 0.28426538949147767,
+      "min_token_value": -0.005401611328125,
+      "n_tokens": 7099
+    },
+    "paired_diff_A_minus_B": {
+      "mean": 2.037999260074909e-06,
+      "sem": 9.470440617983627e-06
+    }
+  },
+  "weight_norms": {
+    "A_total_fro": 0.71731484727934,
+    "B_total_fro": 0.734692340483889,
+    "n_modules": 196,
+    "n_layers": 28,
+    "per_type": {
+      "q_proj": {
+        "A_mean_per_element": 1.1180258151658303e-06,
+        "B_mean_per_element": 1.1490755799145734e-06,
+        "B_over_A_minus_1": 0.0277719568972008,
+        "rel_diff_layers_first_half": 0.033500146116083374,
+        "rel_diff_layers_second_half": 0.022399649582378396,
+        "n_layers_B_gt_A": 19
+      },
+      "k_proj": {
+        "A_mean_per_element": 1.1295859729294271e-06,
+        "B_mean_per_element": 1.1751637535131433e-06,
+        "B_over_A_minus_1": 0.04034910283589688,
+        "rel_diff_layers_first_half": 0.06290947036475138,
+        "rel_diff_layers_second_half": 0.018807342976888693,
+        "n_layers_B_gt_A": 20
+      },
+      "v_proj": {
+        "A_mean_per_element": 1.1949856522983394e-06,
+        "B_mean_per_element": 1.2319120236095043e-06,
+        "B_over_A_minus_1": 0.03090110014303815,
+        "rel_diff_layers_first_half": 0.04357280305041333,
+        "rel_diff_layers_second_half": 0.017367784109200646,
+        "n_layers_B_gt_A": 24
+      },
+      "o_proj": {
+        "A_mean_per_element": 1.1415948912534596e-06,
+        "B_mean_per_element": 1.1538002045849031e-06,
+        "B_over_A_minus_1": 0.01069145756078349,
+        "rel_diff_layers_first_half": 0.007097791421357961,
+        "rel_diff_layers_second_half": 0.015557388944578612,
+        "n_layers_B_gt_A": 18
+      },
+      "gate_proj": {
+        "A_mean_per_element": 1.096650000656712e-06,
+        "B_mean_per_element": 1.1311999973375883e-06,
+        "B_over_A_minus_1": 0.03150503502501856,
+        "rel_diff_layers_first_half": 0.04024095198075783,
+        "rel_diff_layers_second_half": 0.021852744712581522,
+        "n_layers_B_gt_A": 27
+      },
+      "up_proj": {
+        "A_mean_per_element": 1.1079042756006344e-06,
+        "B_mean_per_element": 1.130594593246549e-06,
+        "B_over_A_minus_1": 0.020480395414679053,
+        "rel_diff_layers_first_half": 0.024708460059363002,
+        "rel_diff_layers_second_half": 0.016037298315445387,
+        "n_layers_B_gt_A": 25
+      },
+      "down_proj": {
+        "A_mean_per_element": 6.966250836417779e-07,
+        "B_mean_per_element": 7.074422593249815e-07,
+        "B_over_A_minus_1": 0.015527973277468243,
+        "rel_diff_layers_first_half": 0.021955145320743497,
+        "rel_diff_layers_second_half": 0.008173633159650893,
+        "n_layers_B_gt_A": 20
+      }
+    },
+    "types_ranked_by_relative_diff": [
+      "k_proj",
+      "gate_proj",
+      "v_proj",
+      "q_proj",
+      "up_proj",
+      "down_proj",
+      "o_proj"
+    ],
+    "type_with_largest_norm": "v_proj"
+  }
+}

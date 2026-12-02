@@ -3,8 +3,9 @@
 **When does preference optimization transfer to specialized mathematical reasoning?**
 *A preference-signal ablation on Llama-3.2-3B-Instruct.*
 
-<!-- Author: replace with your name / affiliation / contact -->
-> **Author:** {{Abbas Sani}} · {{INTELLICODE SYSTEMS}} · {{https://github.com/avvas200}}
+> **Author:** Abbas Sani · INTELLICODE SYSTEMS · https://github.com/avvas200
+>
+> **Paper:** LaTeX source in [`paper/`](paper/) (arXiv link to follow) · Markdown version in [REPORT.md](REPORT.md)
 
 ---
 
@@ -17,7 +18,7 @@ This project isolates the preference signal as the sole variable. We fix the bas
 - **Condition A** — `HuggingFaceH4/ultrafeedback_binarized` (general-purpose chat preferences, the community-standard DPO data).
 - **Condition B** — self-generated preference pairs, where `chosen` and `rejected` are correct and incorrect chains-of-thought sampled from the base model on GSM8K *train* problems.
 
-Three seeds per condition. Pre-registered statistical tests (McNemar exact per-seed, pooled McNemar with Bonferroni α=0.025, paired-bootstrap CIs). Mechanistic follow-up on the trained LoRA adapters (per-token KL divergence vs. base, per-module Frobenius weight-norm audit, discordant-problem structural coding).
+Three seeds per condition. Pre-specified statistical tests (McNemar exact per-seed, pooled McNemar with Bonferroni α=0.025, paired-bootstrap CIs). Mechanistic follow-up on the trained LoRA adapters (per-token KL divergence vs. base, per-module Frobenius weight-norm audit, discordant-problem structural coding).
 
 **Headline findings** (n = 500 test problems, 3 seeds each; 95% CIs from paired bootstrap):
 
@@ -27,19 +28,20 @@ Three seeds per condition. Pre-registered statistical tests (McNemar exact per-s
 | A | UltraFeedback (500 pairs) | 68.1% ± 0.4 pp | −0.3 pp | 0.405 | H1 supported (null replicated) |
 | B | Self-generated reasoning (500 pairs) | 67.7% ± 0.4 pp | −0.7 pp | 0.351 | H2 **not** supported |
 
-**In one line:** neither preference source moved GSM8K accuracy at this scale, but the *mechanism* underneath the shared null differs — Condition A leaves 81% of greedy-decoded responses byte-identical to baseline, while Condition B actually changes 59% of them and their effects roughly cancel (13 rescues vs. 17 breaks, ~40% of which are extraction artifacts rather than reasoning changes). The pre-registered decision rule for H2 (mean Δ ≥ +3 pp, pooled p < 0.025, all per-seed CIs excluding zero) fails on all three criteria; the mechanistic profile is consistent with 500-pair outcome-verified DPO acting as diffuse regularization rather than reasoning-quality signal at this model scale.
+**In one line:** neither preference source moved GSM8K accuracy, but the training logs show why that null is limited: after 63 optimizer steps every run ends with a DPO loss within 0.009 nats of ln 2 (chance) and reward accuracy of 0.46–0.62, so neither condition actually learned its preferences at this budget. The conditions still behave differently. Condition A leaves 81% of greedy responses byte-identical to baseline, while Condition B changes 59% of them and the effects roughly cancel (13 rescues vs. 17 breaks, 11 of the 30 being answer-extraction artifacts). The pre-specified H2 rule (mean Δ ≥ +3 pp, pooled p < 0.025, all per-seed CIs excluding zero) fails on all three criteria.
 
 ![Main results](results/figures/main_results.png)
 
-Full write-up in [REPORT.md](REPORT.md). Full pre-registered protocol in [RESEARCH_PLAN.md](RESEARCH_PLAN.md).
+Full write-up in [REPORT.md](REPORT.md) and [`paper/main.tex`](paper/main.tex). Analysis plan in [RESEARCH_PLAN.md](RESEARCH_PLAN.md).
 
 ---
 
 ## What's actually in this repo
 
-This is a small empirical study executed at T4-class compute (Colab free-tier). The claim is not state-of-the-art anything — it is a clean, pre-registered ablation with honest statistics and a mechanistic follow-up. What makes it worth reading is the *design discipline*, not the numbers:
+This is a small empirical study executed at T4-class compute (Colab free-tier). The claim is not state-of-the-art anything — it is a controlled ablation with pre-specified statistics, training-dynamics reporting and a mechanistic follow-up:
 
-- **Pre-registered decision rules.** `RESEARCH_PLAN.md` §4 commits to specific thresholds (mean Δ ≥ +3 pp, pooled p < 0.025, all per-seed CIs excluding zero) *before* any DPO run finishes. The decision function is code in `src/stats.py`; no post-hoc goalpost-moving is possible. In this run both hypotheses' decisions matched what the code said the day it was written: H1 supported, H2 not supported.
+- **Pre-specified decision rules.** `RESEARCH_PLAN.md` §4 sets the thresholds (mean Δ ≥ +3 pp, pooled p < 0.025, CIs excluding zero) and `src/stats.py` implements them as code. Outcome: H1 supported, H2 not supported.
+- **Training dynamics reported.** `python -m src.paper_figures` regenerates the DPO loss / reward-margin / reward-accuracy curves and the KL and weight-norm statistics on CPU from the saved logs.
 - **A shared training driver.** `src/train.py` defines one `DEFAULT_DPO_HPARAMS` dict that both DPO notebooks read from. The two conditions cannot silently diverge on hyperparameters.
 - **Resumable everything.** Every long-running loop (eval, preference sampling, DPO training) checkpoints to Google Drive and picks up cleanly from Colab session drops.
 - **Mechanistic layer, not just accuracy.** Notebook 06 characterizes *what changed inside the model* (per-token KL vs. base, per-module Frobenius weight-norm audit, discordant-problem structural coding), so the report says more than "accuracy went from X to Y." In this study specifically, the mechanistic layer is what makes the shared null informative rather than uninformative — it shows the two conditions are producing the same accuracy through fundamentally different behavioral profiles.
@@ -51,14 +53,19 @@ This is a small empirical study executed at T4-class compute (Colab free-tier). 
 ```
 dpo-reasoning-transfer/
 ├── README.md                    # this file
-├── REPORT.md                    # the write-up (cite from SOP)
-├── RESEARCH_PLAN.md             # pre-registered protocol
+├── REPORT.md                    # the write-up (Markdown mirror of the paper)
+├── RESEARCH_PLAN.md             # pre-specified analysis plan
 ├── requirements.txt
+├── paper/
+│   ├── main.tex                 # arXiv LaTeX source (bibliography embedded)
+│   ├── figures/                 # figures used by main.tex
+│   └── ARXIV_SUBMISSION.md      # metadata, plain-text abstract, checklist
 ├── src/
 │   ├── eval.py                  # resumable GSM8K eval loop
 │   ├── prefs.py                 # preference set construction + DPO formatting
 │   ├── train.py                 # shared DPO training + LoRA driver
-│   └── stats.py                 # McNemar, bootstrap, Cochran's Q, H1/H2 decisions
+│   ├── stats.py                 # McNemar, bootstrap, Cochran's Q, H1/H2 decisions
+│   └── paper_figures.py         # CPU-only: training dynamics, KL, weight-norm figures
 ├── notebooks/
 │   ├── 01_baseline_eval.ipynb
 │   ├── 02_build_reasoning_prefs.ipynb

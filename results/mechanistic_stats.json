@@ -20,7 +20,7 @@
       "up_proj": 1.130594593246549e-06,
       "down_proj": 7.074422593249815e-07
     },
-    "top_type_by_condition_diff": "v_proj"
+    "top_type_by_norm": "v_proj"
   },
   "kl_divergence": {
     "n_heldout_problems": 50,
