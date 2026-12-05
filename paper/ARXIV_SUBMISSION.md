@@ -26,7 +26,7 @@ Direct Preference Optimization (DPO) is a default post-training recipe, but its 
 
 **Comments**
 
-7 figures, 5 tables. Code and data: https://github.com/avvas200/dpo-reasoning-transfer
+13 pages, 7 figures, 5 tables. Code and data: https://github.com/avvas200/dpo-reasoning-transfer
 
 **Primary category:** cs.LG (Machine Learning)
 **Cross-list:** cs.CL (Computation and Language)
@@ -35,7 +35,8 @@ Direct Preference Optimization (DPO) is a default post-training recipe, but its 
 
 ## Checklist before submitting
 
-- [ ] Compile `main.tex` with pdfLaTeX (locally or on Overleaf) and read the PDF once end to end.
+- [x] Compile `main.tex` locally: builds cleanly with Tectonic 0.17 (XeTeX engine), 13 pages, no overfull boxes or undefined references. Rebuild with `tectonic -X compile main.tex`.
+- [ ] Read the PDF once end to end. After uploading, check arXiv's own pdfLaTeX preview: it uses a different engine, so line breaks may shift slightly.
 - [ ] Make sure the GitHub repository is public and its README points to `paper/`.
 - [ ] Review `RESEARCH_PLAN.md` in the repository: the paper links to it, and it mentions a fellowship application and a named professor.
 - [ ] Get an endorsement for cs.LG if arXiv asks for one (first-time submitters usually need one).

@@ -24,6 +24,7 @@ paper/*.aux
 paper/*.log
 paper/*.out
 paper/*.pdf
+paper/build.out
 
 # OS junk
 .DS_Store
